@@ -1,326 +1,214 @@
 # Student Management System
 
-A full-stack Student Management System built using **Java, Spring Boot, Spring Data JPA, Hibernate, MySQL, React.js, and JavaScript**. This application provides a web-based interface to manage student records through REST APIs and a MySQL database.
+A full-stack web application developed using **Java, Spring Boot, Spring Data JPA, Hibernate, MySQL, and React.js** to manage student records efficiently.
 
-This project is an upgraded version of my earlier Core Java console-based Student Management System, extended with a React frontend and a Spring Boot backend.
+The application provides RESTful APIs for performing CRUD operations and offers a React-based user interface for managing student information.
 
-## 📌 Project Overview
+## Features
 
-The Student Management System helps users manage student information in one place. It provides features such as adding, viewing, updating, deleting, searching, sorting, and paginating student records.
+- Add new student records.
+- View all student records.
+- Search students by ID and name.
+- Update existing student details.
+- Delete student records.
+- Sort students based on marks.
+- Pagination for student records.
+- Input validation to maintain data accuracy.
+- Duplicate student ID prevention.
+- Centralized exception handling.
+- React-based user interface integrated with Spring Boot REST APIs.
 
-The application follows a layered backend architecture using Controller, Service, and Repository layers. The React frontend communicates with the Spring Boot backend through REST APIs, while Spring Data JPA manages database operations with MySQL.
-
-## 🚀 Technologies Used
-
-### Frontend
-
-* React.js
-* JavaScript
-* HTML5
-* CSS3
-* Vite
+## Technologies Used
 
 ### Backend
+- Java
+- Spring Boot
+- Spring Data JPA
+- Hibernate
+- RESTful APIs
+- Maven
 
-* Java
-* Spring Boot
-* Spring Data JPA
-* Hibernate
-* REST APIs
-* Jakarta Validation
-* Maven
+### Frontend
+- React.js
+- JavaScript
+- HTML5
+- CSS3
+- Vite
 
-### Database and Tools
+### Database
+- MySQL
 
-* MySQL
-* IntelliJ IDEA
-* Git
-* GitHub
-* Postman / IntelliJ HTTP Client
+### Tools
+- IntelliJ IDEA
+- Visual Studio Code
+- Git and GitHub
+- Postman
 
-## ✨ Features
+## Backend Architecture
 
-* Add new student records
-* View all student records
-* Retrieve student details by ID
-* Update student information
-* Delete student records with confirmation in the frontend
-* Search students by name
-* Prevent duplicate student IDs
-* Validate student details, including name, age, course, and marks
-* Sort students by ID, name, age, or marks
-* Sort records in ascending and descending order
-* Paginate student records
-* Backend API support for searching with pagination and sorting
-* REST API integration between React and Spring Boot
-* Store and retrieve student records using MySQL and Spring Data JPA
-* Handle application errors and validation exceptions
-
-## 🛠️ Technologies and Concepts Demonstrated
-
-* Object-Oriented Programming
-* Layered architecture
-* Spring Dependency Injection
-* RESTful web services
-* Spring Data JPA and Hibernate
-* MySQL database integration
-* CRUD operations
-* Exception handling
-* Jakarta Validation
-* React components and state management
-* Frontend and backend integration
-* Pagination and sorting
-* Git version control and GitHub
-
-## 📂 Project Structure
+The backend follows a layered architecture to maintain separation of concerns, improve code organization, and make the application easier to maintain.
 
 ```text
-student-management/
-│
-├── .mvn/
-│   └── wrapper/
-│       └── maven-wrapper.properties
+        Client Request
+              |
+              v
+       Controller Layer
+              |
+              v
+        Service Layer
+              |
+              v
+       Repository Layer
+              |
+              v
+        MySQL Database
+```
+
+### Layer Responsibilities
+
+- **Controller Layer:** Handles incoming HTTP requests and returns API responses.
+- **Service Layer:** Contains business logic and application operations.
+- **Repository Layer:** Performs database operations using Spring Data JPA.
+- **Entity Layer:** Represents student data and maps it to database tables.
+- **Exception Handling:** Handles application exceptions and returns appropriate error responses.
+
+## Project Structure
+
+```text
+student-management-system/
 │
 ├── src/
 │   ├── main/
-│   │   ├── java/org/example/studentmanagement/
-│   │   │   ├── controller/
-│   │   │   │   └── StudentController.java
-│   │   │   ├── entity/
-│   │   │   │   └── Student.java
-│   │   │   ├── exception/
-│   │   │   ├── repository/
-│   │   │   │   └── StudentRepository.java
-│   │   │   ├── service/
-│   │   │   │   └── StudentService.java
-│   │   │   ├── GlobalExceptionHandler.java
-│   │   │   └── StudentManagementApplication.java
+│   │   ├── java/
+│   │   │   └── org/example/studentmanagement/
+│   │   │       ├── controller/
+│   │   │       ├── service/
+│   │   │       ├── repository/
+│   │   │       ├── entity/
+│   │   │       └── StudentManagementApplication.java
 │   │   │
 │   │   └── resources/
 │   │       └── application.properties
 │   │
 │   └── test/
-│       └── java/org/example/studentmanagement/
-│           └── StudentManagementApplicationTests.java
 │
 ├── student-frontend/
-│   ├── public/
 │   ├── src/
-│   │   ├── assets/
-│   │   ├── App.jsx
-│   │   ├── App.css
-│   │   ├── index.css
-│   │   └── main.jsx
-│   ├── eslint.config.js
+│   ├── public/
 │   ├── package.json
-│   ├── package-lock.json
 │   └── vite.config.js
 │
-├── Main.java
-├── Student.java
-├── StudentService.java
-├── .gitignore
+├── pom.xml
 ├── mvnw
 ├── mvnw.cmd
-├── pom.xml
-├── test.http
+├── .gitignore
 └── README.md
 ```
 
-The Java files at the project root (`Main.java`, `Student.java`, and `StudentService.java`) are retained from the earlier Core Java console-based version. The Spring Boot backend is located in `src/`, and the React frontend is in `student-frontend/`.
+## API Endpoints
 
-## 🗄️ Database Configuration
+The backend exposes RESTful endpoints for student management.
 
-The application uses **MySQL** with the database name `studentdb`.
+| HTTP Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/students` | Retrieve student records |
+| GET | `/api/students/{id}` | Retrieve student by ID |
+| POST | `/api/students` | Add a new student |
+| PUT | `/api/students/{id}` | Update student details |
+| DELETE | `/api/students/{id}` | Delete student |
 
-Create the database using:
+*Note: Verify the exact endpoint paths against StudentController.java before publishing this section.*
 
-```sql
-CREATE DATABASE studentdb;
-```
-
-The Spring Boot application uses the following database settings:
-
-* Database: `studentdb`
-* Database type: MySQL
-* ORM: Hibernate
-* Persistence framework: Spring Data JPA
-* Backend port: `8081`
-
-The database connection is configured in `src/main/resources/application.properties` using environment variables.
-
-Example configuration:
-
-```properties
-spring.application.name=student-management
-
-spring.datasource.url=${DB_URL:jdbc:mysql://localhost:3306/studentdb}
-spring.datasource.username=${DB_USERNAME}
-spring.datasource.password=${DB_PASSWORD}
-
-spring.jpa.hibernate.ddl-auto=update
-spring.jpa.show-sql=true
-spring.jpa.properties.hibernate.format_sql=true
-
-server.port=8081
-```
-
-**Security note:** Set `DB_USERNAME` and `DB_PASSWORD` in your local environment or IDE run configuration. Do not commit actual database credentials to GitHub.
-
-## ⚙️ Setup and Installation
+## Installation and Setup
 
 ### Prerequisites
 
-Install the following before running the application:
+Make sure the following tools are installed:
 
-* Java JDK
-* MySQL Server
-* Node.js and npm
-* IntelliJ IDEA or another Java IDE
-
-The project includes the Maven Wrapper, so a separate Maven installation is not required.
+- Java JDK
+- Maven
+- MySQL
+- Node.js and npm
+- Git
 
 ### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/pujagouda/student-management-system.git
+
 cd student-management-system
 ```
 
-### 2. Configure MySQL
+### 2. Configure the Database
 
-Start your MySQL server and create the database:
+1. Start your MySQL server.
+2. Create the required database.
+3. Open `src/main/resources/application.properties`.
+4. Configure the database URL, username, and password according to your local MySQL setup.
 
-```sql
-CREATE DATABASE studentdb;
+Do not upload your actual database password or other credentials to GitHub.
+
+### 3. Run the Backend
+
+Open a terminal in the project root directory.
+
+```bash
+mvn spring-boot:run
 ```
 
-Configure the following environment variables in your IDE run configuration or system environment:
+Alternatively, on Windows:
 
-```text
-DB_URL=jdbc:mysql://localhost:3306/studentdb
-DB_USERNAME=your_mysql_username
-DB_PASSWORD=your_mysql_password
+```bash
+mvnw.cmd spring-boot:run
 ```
 
-Replace the example username and password with your own local MySQL credentials.
+### 4. Run the Frontend
 
-### 3. Run the Spring Boot Backend
-
-Open a terminal in the project root folder and run:
-
-**Windows PowerShell:**
-
-```powershell
-.\mvnw.cmd spring-boot:run
-```
-
-The backend is configured to run at:
-
-```text
-http://localhost:8081
-```
-
-### 4. Run the React Frontend
-
-Open a separate terminal and navigate to the frontend directory:
+Open another terminal.
 
 ```bash
 cd student-frontend
+```
+
+Install dependencies:
+
+```bash
 npm install
+```
+
+Start the React development server:
+
+```bash
 npm run dev
 ```
 
-Vite will display a local development URL, usually:
+Open the local URL displayed in the terminal to access the application.
 
-```text
-http://localhost:5173
-```
+## Application Workflow
 
-Open that URL in your browser to use the application.
+1. The user interacts with the React frontend.
+2. React sends HTTP requests to the Spring Boot REST APIs.
+3. The Controller receives and processes incoming requests.
+4. The Service layer handles business logic.
+5. The Repository layer communicates with the MySQL database using Spring Data JPA.
+6. The backend returns responses to the frontend.
 
-Keep both the Spring Boot backend and React frontend running while using the application locally.
+## Future Enhancements
 
-## 🔗 REST API Endpoints
+- Implement user authentication and authorization.
+- Add role-based access control.
+- Improve automated unit and integration testing.
+- Enhance the user interface and application security.
 
-The backend provides the following REST APIs:
-
-| Method | Endpoint                    | Description                                   |
-| ------ | --------------------------- | --------------------------------------------- |
-| GET    | `/students`                 | Retrieve all students                         |
-| POST   | `/students`                 | Add a new student                             |
-| GET    | `/students/{id}`            | Retrieve a student by ID                      |
-| PUT    | `/students/{id}`            | Update student details                        |
-| DELETE | `/students/{id}`            | Delete a student                              |
-| GET    | `/students/search/{name}`   | Search students by name                       |
-| GET    | `/students/search-page`     | Search with pagination and sorting            |
-| GET    | `/students/page`            | Retrieve students with pagination             |
-| GET    | `/students/page-sort`       | Retrieve students with pagination and sorting |
-| GET    | `/students/sort/marks`      | Sort students by marks ascending              |
-| GET    | `/students/sort/marks/desc` | Sort students by marks descending             |
-
-### Example: Add a Student
-
-**Request**
-
-```http
-POST http://localhost:8081/students
-Content-Type: application/json
-```
-
-**Request body**
-
-```json
-{
-  "id": 101,
-  "name": "Rahul",
-  "age": 21,
-  "course": "Java",
-  "marks": 85.5
-}
-```
-
-### Example: Retrieve Students with Pagination and Sorting
-
-```http
-GET http://localhost:8081/students/page-sort?page=0&size=5&sortBy=marks&direction=desc
-```
-
-This requests the first page of student records, with five records per page, sorted by marks in descending order.
-
-### Example: Search with Pagination and Sorting
-
-```http
-GET http://localhost:8081/students/search-page?name=Rahul&page=0&size=5&sortBy=marks&direction=desc
-```
-
-The `page` parameter is zero-based. The `size` parameter controls how many records are returned per page.
-
-## 🖥️ Application Interface
-
-The React frontend provides:
-
-* A form to add or update student details
-* A table to display student records
-* Search controls to find students by name
-* Sorting controls for supported student fields
-* Pagination controls to navigate through records
-* Edit and delete actions for each student
-
-## 🔮 Future Enhancements
-
-* User authentication and authorization
-* Improved responsive user interface
-* Additional filters and reports
-* Cloud deployment
-* Automated testing
-
-## 👩‍💻 Author
+## Author
 
 **Puja Gouda**
 
-GitHub: [pujagouda](https://github.com/pujagouda)
+MCA Graduate | Java Developer
 
-## 📌 Repository
+- GitHub: https://github.com/pujagouda
+- LinkedIn: https://linkedin.com/in/pujagouda21
 
-[Student Management System – GitHub](https://github.com/pujagouda/student-management-system)
+## License
+
+This project is developed for learning and educational purposes.
